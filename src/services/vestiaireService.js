@@ -119,8 +119,9 @@ export const search = async (query, filters = {}) => {
         // --- 6. SORTERING ---
         let sortBy = "relevance";
         if (filters.sortBy === 'newly_listed') sortBy = "relevance"; 
-        if (filters.sortBy === 'price_asc') sortBy = "price_asc";
-        if (filters.sortBy === 'price_desc') sortBy = "price_desc";
+        // Vestiaires API kræver bindestreg ("price-asc"); "price_asc" giver 400 "invalid sortBy value".
+        if (filters.sortBy === 'price_asc') sortBy = "price-asc";
+        if (filters.sortBy === 'price_desc') sortBy = "price-desc";
 
         const safePage = parseInt(filters.page) || 1;
         const safeLimit = 60; // Vestiaire foretrækker bidder af 60
@@ -183,6 +184,7 @@ export const search = async (query, filters = {}) => {
         });
 
         if (response.statusCode !== 200 || !response.body || !response.body.items) {
+            console.error(`❌ Vestiaire svarede ${response.statusCode}: ${JSON.stringify(response.body).slice(0, 200)}`);
             return { items: [], total: 0 };
         }
 

@@ -34,7 +34,7 @@ export const applyLocalFilters = (items, filters) => {
     if (searchQuery) {
         let coreKeywordsStr = searchQuery
             .replace(/\b(men|women|mand|kvinde|herr|dame|child|kids|børn|unisex)\b/gi, "")
-            .replace(/\b(t-shirt|tshirt|tee|shirt|skjorte|sko|shoes|taske|bag|bags|bukser|pants|jeans|hoodie|sweatshirt|strik|knit)\b/gi, "")
+            .replace(/\b(t-shirts?|tshirts?|tees?|shirts?|skjorter?|sko|skor|shoes|schuhe|sneakers?|boots|støvler|taske|tasker|bags?|backpack|tasche|wallet|pung|bukser|pants|trousers|hose|jeans|hoodies?|hættetrøje|sweatshirts?|sweaters?|pullover|strik|knit|knitwear|jakke|jakker|jackets?|frakke|coats?|overtøj|outerwear)(?![\wæøå])/gi, "")
             .replace(/\b(xxs|xs|s|m|l|xl|xxl|xxxl|4xl|os|one size)\b/gi, "")
             .trim();
 

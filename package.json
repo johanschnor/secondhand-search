@@ -1,6 +1,6 @@
 {
   "name": "secondhand-search",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "mcpName": "io.github.johanschnor/secondhand-search",
   "description": "One search across twelve secondhand sites (Vinted, DBA, Sellpy, Grailed, Vestiaire and more). MCP server for Claude and a local web page. Runs on your own computer and IP.",
   "license": "MIT",
