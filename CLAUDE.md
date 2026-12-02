@@ -19,9 +19,10 @@ Port 4321 kan ændres med `PORT=xxxx npm start`.
 - **Pil så lidt som muligt ved `src/services/*.js`.** De er håndtunede scrapere. Ret kun i dem, hvis en platform er gået i stykker (fx hvis siden har ændret sin HTML), og ret så kun det, der er nødvendigt.
 - `src/controllers/categoryMap.js` og `sizeMap.js` er fælles sandhed for kategorier og størrelser. Frontenden henter dem via `/api/categories`, og services bruger dem til at slå platform-ID'er op. Nøglerne (fx `"Overtøj"`, `"M"`, `"42"`) skal derfor være de samme begge steder. Køn sendes som `Men` / `Female` (ikke `Women`, for services matcher på delstrengen "men").
 - Serveren lytter kun på `127.0.0.1`.
+- Søgelogikken ligger i `src/search.js` og bruges af både `server.js` og MCP-serveren `mcp/server.js`. I MCP-serveren er stdout MCP-kanalen, så al logning går til stderr.
 
 ## Fejlsøgning
 
-- `npm test` (mens serveren kører) viser antal resultater pr. platform.
+- `npm test` tester MCP-serveren og siden uden netværk. `npm run test:live` (mens serveren kører) viser antal resultater pr. platform.
 - Serverloggen viser de præcise URL'er, hver service kalder.
 - En platform med 0 resultater på mange forskellige søgninger har typisk fået ny HTML. Sammenlign selectorerne i dens service med sidens nuværende markup.

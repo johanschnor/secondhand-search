@@ -12,6 +12,24 @@ Download eller klon mappen, åbn den i Claude Code (desktop-appen eller terminal
 
 Claude læser `CLAUDE.md`, installerer det nødvendige og åbner siden på http://localhost:4321.
 
+## Brug den direkte i Claude (MCP)
+
+Secondhand Search findes også som MCP-server, så Claude selv kan søge for dig. Opslagene går stadig fra din egen computer og IP. Kræver [Node.js](https://nodejs.org) 18 eller nyere.
+
+```bash
+claude mcp add secondhand-search -- npx -y secondhand-search
+```
+
+I Claude desktop eller andre MCP-klienter: tilføj en stdio-server med kommandoen `npx` og argumenterne `-y secondhand-search`.
+
+Værktøjer:
+
+- `search`: søg på alle platforme på én gang, med køn, kategori, størrelse, mærke, stand, pris i DKK og sortering
+- `list_platforms`: hvilke platforme der er aktive
+- `list_categories`: gyldige kategorier og størrelser
+
+Egne API-nøgler (se `.env.example`) kan sættes som miljøvariabler på serveren.
+
 ## Start selv
 
 Kræver [Node.js](https://nodejs.org) 18 eller nyere.
@@ -38,23 +56,30 @@ Har du dine egne nøgler, kan du indsætte dem i `.env` (se `.env.example`). Så
 
 ## Test
 
-Med serveren kørende:
-
 ```bash
 npm test
 ```
 
-Testen kører nogle søgninger og viser antal resultater pr. platform.
+Starter MCP-serveren og den lokale side og tjekker værktøjerne. Kører uden netværk. `LIVE=1 npm test` laver også en rigtig søgning.
+
+Med den lokale side kørende (`npm start`) kører denne nogle søgninger og viser antal resultater pr. platform:
+
+```bash
+npm run test:live
+```
 
 ## Struktur
 
 ```
 server.js                 Lokal Express-server (kun tilgængelig fra 127.0.0.1)
+mcp/server.js             MCP-server (stdio) til Claude
+src/search.js             Fælles søgelogik for siden og MCP-serveren
 relay/server.js           API-relay til eBay/Tradera/Momox (hostes af projektets ejer)
 public/                   Selve siden (ren HTML/CSS/JS, intet build-trin)
 src/services/             Én scraper pr. platform
 src/controllers/          Kategori-/størrelses-maps og fælles filtrering
-scripts/smoke-test.js     Hurtig test af alle platforme
+scripts/mcp.test.mjs      Test af MCP-serveren og siden (npm test)
+scripts/smoke-test.js     Hurtig test af alle platforme (npm run test:live)
 ```
 
 ## God skik
