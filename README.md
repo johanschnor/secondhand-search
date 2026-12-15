@@ -2,6 +2,8 @@
 
 <a href="https://mcprush.com/to/secondhand-search-mcp?ref=badge"><img width="380" height="200" src="https://mcprush.com/badge/secondhand-search-mcp/card.svg" alt="Secondhand Search MCP server" /></a>
 
+[![Secondhand Search MCP server – quality and maintenance score on Glama](https://glama.ai/mcp/servers/johanschnor/secondhand-search/badges/card.svg)](https://glama.ai/mcp/servers/johanschnor/secondhand-search)
+
 En lille lokal side, der søger på én gang på Vinted, DBA, Sellpy, Grailed, Vestiaire, Kleinanzeigen, Marrkt, Second Football Shirts og Supersælger.
 
 Den kører **på din egen computer**. Alle opslag sendes direkte fra din egen internetforbindelse (din egen IP) til de enkelte sider. Der er ingen central server, ingen proxy, ingen database, ingen konto og ingen tracking.
